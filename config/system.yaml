@@ -1,0 +1,31 @@
+system:
+  name: "MultiAgentTrader"
+  version: "1.0.0"
+  environment: "development" # development, production
+
+database:
+  host: ${DB_HOST:-localhost}
+  port: ${DB_PORT:-5432}
+  user: ${DB_USER:-postgres}
+  password: ${DB_PASSWORD:-postgres}
+  database: ${DB_NAME:-trading_system}
+
+redis:
+  host: ${REDIS_HOST:-localhost}
+  port: ${REDIS_PORT:-6379}
+  db: ${REDIS_DB:-0}
+
+broker:
+  name: "alpaca"
+  api_key: ${ALPACA_API_KEY}
+  secret_key: ${ALPACA_SECRET_KEY}
+  paper: true
+  
+risk:
+  default_max_position_size_percent: 5.0
+  default_max_daily_loss_percent: 2.0
+  
+logging:
+  level: "INFO"
+  file: "logs/system.log"
+  format: "json"
